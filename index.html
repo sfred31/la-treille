@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant La Treille</title>
+<meta name="description" content="Restaurant La Treille – cuisine du Périgord, produits frais et locaux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vigne: #3f5a2a;
+    --vin: #7a1f2b;
+    --creme: #faf6ee;
+    --pierre: #e9e1d0;
+    --texte: #2b2620;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; color: var(--texte); background: var(--creme); line-height: 1.6; }
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+  a { color: inherit; }
+
+  /* Bandeau démo */
+  .demo { background: var(--vin); color: #fff; text-align: center; font-size: .85rem; padding: .4rem 1rem; }
+
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(250,246,238,.96); border-bottom: 1px solid var(--pierre); }
+  .nav-in { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: .8rem 1.2rem; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--vigne); font-weight: 700; text-decoration: none; }
+  .liens a { margin-left: 1.4rem; text-decoration: none; font-weight: 700; font-size: .95rem; }
+  .liens a:hover { color: var(--vin); }
+
+  /* Accueil */
+  .hero {
+    min-height: 78vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 3rem 1.2rem;
+    background:
+      linear-gradient(rgba(30,25,20,.45), rgba(30,25,20,.6)),
+      url('terrasse.jpg') center/cover no-repeat,
+      linear-gradient(135deg, #2e3f1f, #5a1620);
+  }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.5rem); margin-bottom: .5rem; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .hero p { text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .hero p { font-size: 1.2rem; max-width: 560px; margin: 0 auto 2rem; opacity: .95; }
+  .btn { display: inline-block; background: var(--creme); color: var(--vin); padding: .85rem 1.8rem; border-radius: 40px; font-weight: 700; text-decoration: none; margin: .3rem; }
+  .btn.ligne { background: transparent; color: #fff; border: 2px solid #fff; }
+
+  section { padding: 4.5rem 1.2rem; }
+  .conteneur { max-width: 1100px; margin: auto; }
+  .titre { text-align: center; margin-bottom: 2.5rem; }
+  .titre h2 { font-size: 2.2rem; color: var(--vigne); }
+  .titre span { display: block; width: 60px; height: 3px; background: var(--vin); margin: .8rem auto 0; }
+
+  /* À propos */
+  .apropos { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .apropos p { margin-bottom: 1rem; font-size: 1.05rem; }
+  .visuel { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .vedette { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; background: var(--creme); border-radius: 12px; overflow: hidden; margin-bottom: 2rem; box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+  .vedette img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; display: block; }
+  .vedette div { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+  .vedette small { text-transform: uppercase; letter-spacing: .15em; color: var(--vin); font-weight: 700; font-size: .8rem; }
+  .galerie { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+  .galerie figure { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.12); }
+  .galerie img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform .5s; }
+  .galerie figure:hover img { transform: scale(1.05); }
+  .galerie figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.5rem 1.2rem .9rem; color: #fff; font-family: 'Playfair Display', serif; font-size: 1.3rem; background: linear-gradient(transparent, rgba(0,0,0,.7)); }
+  .vedette h3 { font-size: 2rem; color: var(--vigne); margin: .4rem 0 1rem; }
+
+  /* Carte */
+  .carte { background: var(--pierre); }
+  .colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .bloc { background: var(--creme); border-radius: 12px; padding: 1.8rem; }
+  .bloc h3 { color: var(--vin); margin-bottom: 1.2rem; font-size: 1.4rem; }
+  .plat { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dotted #b9ad94; padding: .6rem 0; }
+  .plat small { display: block; color: #6d6455; font-size: .85rem; }
+  .prix { font-weight: 700; white-space: nowrap; }
+  .menu-jour { text-align: center; margin-top: 2rem; font-size: 1.1rem; }
+  .menu-jour strong { color: var(--vin); }
+
+  /* Infos */
+  .infos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; text-align: center; }
+  .info { padding: 1.8rem; border: 1px solid var(--pierre); border-radius: 12px; background: #fff; }
+  .info h3 { color: var(--vigne); margin-bottom: .8rem; }
+  .info p { margin-bottom: .3rem; }
+  .a-completer { color: var(--vin); font-style: italic; }
+
+  /* Groupes */
+  .groupes { background: linear-gradient(135deg, var(--vigne), #2e3f1f); color: #fff; text-align: center; }
+  .groupes .titre h2 { color: #fff; }
+  .groupes .titre span { background: var(--creme); }
+  .groupes p.intro { max-width: 640px; margin: 0 auto 1.8rem; font-size: 1.1rem; opacity: .95; }
+  .atouts { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 2rem; margin-bottom: 2.2rem; font-weight: 700; }
+  .atouts span::before { content: "✓ "; color: #c9d8a8; }
+  .btn.gros { font-size: 1.1rem; padding: 1rem 2.2rem; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .rgpd { max-width: 620px; margin: 1.6rem auto 0; font-size: .82rem; opacity: .8; line-height: 1.5; }
+  .tel { display: inline-block; margin-top: .6rem; font-weight: 700; color: var(--vin); text-decoration: none; font-size: 1.15rem; }
+  .appel-flottant { display: none; position: fixed; right: 1rem; bottom: 1rem; z-index: 20; background: var(--vin); color: #fff; text-decoration: none; font-weight: 700; padding: .9rem 1.3rem; border-radius: 40px; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
+  @media (max-width: 800px) { .appel-flottant { display: inline-block; } }
+
+  footer { background: #2b2620; color: #d9d1c0; text-align: center; padding: 2rem 1rem; font-size: .9rem; }
+
+  @media (max-width: 800px) {
+    .liens { display: none; }
+    .apropos, .colonnes, .infos, .vedette, .galerie { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Site de démonstration – contenu provisoire</div>
+
+<nav>
+  <div class="nav-in">
+    <a href="#" class="logo">La Treille</a>
+    <div class="liens">
+      <a href="#apropos">Le restaurant</a>
+      <a href="#carte">La carte</a>
+      <a href="#groupes">Groupes</a>
+      <a href="#infos">Horaires &amp; contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>La Treille</h1>
+    <p>Une cuisine du Périgord, généreuse et de saison, à partager à l'ombre de la vigne.</p>
+    <a href="tel:+33500000000" class="btn">📞 Appeler</a>
+    <a href="#groupes" class="btn ligne">Réserver pour un groupe</a>
+    <a href="#carte" class="btn ligne">Voir la carte</a>
+  </div>
+</header>
+
+<section id="apropos">
+  <div class="conteneur apropos">
+    <div>
+      <div class="titre" style="text-align:left"><h2>Le restaurant</h2><span style="margin-left:0"></span></div>
+      <p>Bienvenue à La Treille. Ici, on cuisine les produits des producteurs du coin : canard, cèpes, noix, fromages fermiers et légumes du marché.</p>
+      <p>Une salle chaleureuse, une terrasse aux beaux jours et un accueil simple, comme à la maison.</p>
+      <p class="a-completer">(Texte à personnaliser avec l'histoire du restaurant.)</p>
+    </div>
+    <img class="visuel" src="salle.jpg" alt="La salle du restaurant La Treille, murs en pierre et cheminée">
+  </div>
+</section>
+
+<section id="carte" class="carte">
+  <div class="conteneur">
+    <div class="titre"><h2>La carte</h2><span></span></div>
+    <div class="vedette">
+      <img src="plat.jpg" alt="Confit de canard et pommes sarladaises">
+      <div>
+        <small>La spécialité de la maison</small>
+        <h3>Confit de canard &amp; pommes sarladaises</h3>
+        <p>Cuisse confite doucement, peau dorée et croustillante, pommes de terre rissolées à la graisse de canard, ail et persil. Le Périgord dans l'assiette.</p>
+      </div>
+    </div>
+    <div class="galerie">
+      <figure><img src="salade.jpg" alt="Salade périgourdine au foie gras et magret fumé"><figcaption>Salade périgourdine</figcaption></figure>
+      <figure><img src="magret.jpg" alt="Magret de canard grillé et frites maison"><figcaption>Magret grillé, frites maison</figcaption></figure>
+    </div>
+    <div class="colonnes">
+      <div class="bloc">
+        <h3>Entrées</h3>
+        <div class="plat"><div>Salade périgourdine<small>gésiers, magret fumé, noix</small></div><div class="prix">— €</div></div>
+        <div class="plat"><div>Foie gras maison<small>confiture d'oignons, pain grillé</small></div><div class="prix">— €</div></div>
+        <div class="plat"><div>Velouté de saison<small>selon le marché</small></div><div class="prix">— €</div></div>
+      </div>
+      <div class="bloc">
+        <h3>Plats</h3>
+        <div class="plat"><div>Confit de canard<small>pommes sarladaises</small></div><div class="prix">— €</div></div>
+        <div class="plat"><div>Magret grillé<small>frites maison, sauce au poivre</small></div><div class="prix">— €</div></div>
+        <div class="plat"><div>Plat du jour<small>demandez au serveur</small></div><div class="prix">— €</div></div>
+      </div>
+      <div class="bloc">
+        <h3>Desserts</h3>
+        <div class="plat"><div>Gâteau aux noix<small>crème anglaise</small></div><div class="prix">— €</div></div>
+        <div class="plat"><div>Assiette de fromages<small>producteurs locaux</small></div><div class="prix">— €</div></div>
+        <div class="plat"><div>Dessert du jour</div><div class="prix">— €</div></div>
+      </div>
+    </div>
+    <p class="menu-jour"><strong>Menu du midi</strong> en semaine : entrée + plat + dessert — <span class="a-completer">prix à compléter</span></p>
+  </div>
+</section>
+
+<section id="groupes" class="groupes">
+  <div class="conteneur">
+    <div class="titre"><h2>Groupes &amp; événements</h2><span></span></div>
+    <p class="intro">Anniversaire, repas de famille, sortie entre collègues ou association : nous accueillons les groupes de 8 à 60 personnes, en salle ou sous la treille.</p>
+    <div class="atouts"><span>De 8 à 60 personnes</span><span>Menu adapté sur demande</span><span>Réponse rapide par e-mail</span></div>
+    <a href="https://valiant-bluebell-481867.hostingersite.com/form/9d3638f5-45c6-4307-9473-5dcc63c2f74a" target="_blank" rel="noopener" class="btn gros">Demander une réservation de groupe</a>
+    <p class="rgpd">Les informations saisies (nom, téléphone, e-mail facultatif, date, nombre de personnes et message) servent uniquement à traiter votre demande de réservation. Elles ne sont jamais transmises à des tiers et sont supprimées 12 mois après votre demande. Vous pouvez demander leur suppression à tout moment en nous contactant.</p>
+  </div>
+</section>
+
+<section id="infos">
+  <div class="conteneur">
+    <div class="titre"><h2>Horaires &amp; contact</h2><span></span></div>
+    <div class="infos">
+      <div class="info">
+        <h3>Horaires</h3>
+        <p>Mardi – Samedi</p>
+        <p>12h – 14h · 19h – 21h30</p>
+        <p class="a-completer">(à vérifier)</p>
+      </div>
+      <div class="info">
+        <h3>Réservation</h3>
+        <p>Par téléphone :</p>
+        <a class="tel" href="tel:+33500000000">📞 05 00 00 00 00</a>
+        <p style="margin-top:.6rem">Groupes : <a href="#groupes">formulaire en ligne</a></p>
+      </div>
+      <div class="info">
+        <h3>Adresse</h3>
+        <p class="a-completer">Adresse à compléter</p>
+        <p>Dordogne</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a class="appel-flottant" href="tel:+33500000000">📞 Appeler</a>
+
+<footer>
+  © 2026 Restaurant La Treille · Site de démonstration
+</footer>
+
+</body>
+</html>
