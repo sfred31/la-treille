@@ -164,10 +164,14 @@
 <section id="carte" class="carte">
   <div class="conteneur">
     <div class="titre"><h2>La carte</h2><span></span></div>
-    <div id="pdj" class="pdj">
+    <div id="pdj" class="pdj" style="display:block">
       <small>Menu du jour</small>
-      <ul id="pdj-liste"></ul>
-      <p id="pdj-prix" class="prix-menu"></p>
+      <ul id="pdj-liste">
+        <li><span>Entrée</span>Velouté de potimarron</li>
+        <li><span>Plat</span>Parmentier de canard</li>
+        <li><span>Dessert</span>Tarte aux noix</li>
+      </ul>
+      <p id="pdj-prix" class="prix-menu">Menu complet : 16,50 €</p>
       <p id="pdj-emporter" class="emporter"></p>
     </div>
     <div class="vedette">
@@ -310,6 +314,9 @@
         document.getElementById("pdj-prix").textContent = data.prix ? "Menu complet : " + data.prix : "";
         document.getElementById("pdj-emporter").textContent = data.a_emporter ? "Disponible aussi à emporter" : "";
         document.getElementById("pdj").style.display = "block";
+      } else {
+        // n8n répond mais aucun plat du jour : on masque l'exemple
+        document.getElementById("pdj").style.display = "none";
       }
 
       // Annonce : fermeture, congés, info (affichée seulement si n8n l'envoie)
