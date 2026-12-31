@@ -98,6 +98,17 @@
   .atouts span::before { content: "✓ "; color: #c9d8a8; }
   .btn.gros { font-size: 1.1rem; padding: 1rem 2.2rem; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
   .rgpd { max-width: 620px; margin: 1.6rem auto 0; font-size: .82rem; opacity: .8; line-height: 1.5; }
+  .resa-form { max-width: 620px; margin: 0 auto; background: var(--creme); color: var(--texte); border-radius: 12px; padding: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: left; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .resa-form[hidden], .resa-form [hidden] { display: none; }
+  .resa-form label { font-weight: 700; font-size: .95rem; min-width: 0; }
+  .resa-form input, .resa-form select, .resa-form textarea { display: block; width: 100%; min-width: 0; min-height: 48px; margin-top: .3rem; padding: .6rem .8rem; font: inherit; font-weight: 400; font-size: 1rem; color: inherit; background: #fff; border: 1px solid #b9ad94; border-radius: 8px; }
+  .resa-form .large, .resa-form .resa-demo { grid-column: 1 / -1; }
+  .resa-form .resa-demo { font-size: .9rem; color: var(--vin); font-weight: 700; text-align: center; }
+  .resa-form .btn { background: var(--vin); color: #fff; border: 0; cursor: pointer; font-family: inherit; margin: 0; }
+  .resa-form h3 { color: var(--vigne); font-size: 1.5rem; }
+  .resa-form #resaResume { font-weight: 700; margin: .6rem 0; }
+  .resa-form div p { margin-bottom: 1rem; }
+  @media (max-width: 480px) { .resa-form { grid-template-columns: 1fr; } }
   .tel { display: inline-block; margin-top: .6rem; font-weight: 700; color: var(--vin); text-decoration: none; font-size: 1.15rem; }
   .appel-flottant { display: none; position: fixed; right: 1rem; bottom: 1rem; z-index: 20; background: var(--vin); color: #fff; text-decoration: none; font-weight: 700; padding: .9rem 1.3rem; border-radius: 40px; box-shadow: 0 8px 20px rgba(0,0,0,.3); }
   @media (max-width: 800px) { .appel-flottant { display: inline-block; } }
@@ -246,7 +257,24 @@
     <div class="titre"><h2>Réserver une table</h2><span></span></div>
     <p class="intro">Réservez en ligne en quelques secondes, de 1 à 60 personnes, en salle ou sous la treille. Anniversaire, repas d'entreprise, mariage… dès 4 personnes, indiquez votre événement : nous pouvons vous rappeler pour préparer votre formule.</p>
     <div class="atouts"><span>De 1 à 60 personnes</span><span>Groupes &amp; événements dès 4 personnes</span><span>Confirmation par e-mail</span></div>
-    <a href="https://valiant-bluebell-481867.hostingersite.com/form/reserver-la-treille" target="_blank" rel="noopener" class="btn gros">Réserver une table</a>
+    <!-- Formulaire de démo : rien n'est envoyé. Le vrai (n8n) est gardé dans la branche GitHub « sauvegarde-reservation-n8n ».
+         Pour le remettre : remplacer tout le bloc <form>…</form> et <div id="resaOk"> par le lien « Réserver une table » vers la nouvelle adresse n8n. -->
+    <form id="resaForm" class="resa-form">
+      <p class="resa-demo">Démonstration : votre demande n'est ni envoyée ni enregistrée.</p>
+      <label>Nom *<input name="nom" required maxlength="60" autocomplete="name"></label>
+      <label>Téléphone *<input name="tel" type="tel" required pattern="[0-9 +.\-]{10,17}" title="10 chiffres, par exemple 06 12 34 56 78" autocomplete="tel"></label>
+      <label class="large">E-mail (facultatif)<input name="email" type="email" autocomplete="email"></label>
+      <label>Date *<input name="date" type="date" required></label>
+      <label>Heure *<select name="heure" required></select></label>
+      <label>Nombre de personnes *<input name="pers" type="number" min="1" max="60" value="2" required inputmode="numeric"></label>
+      <label id="resaEvt" hidden>Événement<select name="evt"><option value="">Aucun</option><option>Anniversaire</option><option>Repas d'entreprise</option><option>Mariage</option><option>Autre</option></select></label>
+      <label class="large">Message (facultatif)<textarea name="msg" rows="3" maxlength="500"></textarea></label>
+      <button class="btn gros large" type="submit">Envoyer ma demande</button>
+    </form>
+    <div id="resaOk" class="resa-form" hidden tabindex="-1">
+      <div class="large"><h3>Démo : demande bien reçue</h3><p id="resaResume"></p><p>Sur le vrai site, le restaurant recevrait cette demande et vous confirmerait par e-mail ou par téléphone.</p>
+      <button class="btn" type="button" id="resaEncore">Faire une autre demande</button></div>
+    </div>
     <p class="rgpd">Les informations saisies (nom, téléphone, e-mail facultatif, date, nombre de personnes, type d'événement et message) servent uniquement à traiter votre demande de réservation. Elles ne sont jamais transmises à des tiers et sont supprimées 3 mois après le repas. Vous pouvez demander leur suppression à tout moment en nous contactant.</p>
   </div>
 </section>
@@ -276,7 +304,7 @@
       <div class="info">
         <h3>Adresse</h3>
         <p>1 rue de la Vigne</p>
-        <p>24000 Dordogne</p>
+        <p>24000 Périgueux</p>
         <p style="font-size:.85rem;opacity:.7">(adresse de démonstration)</p>
       </div>
     </div>
@@ -290,6 +318,33 @@
 </footer>
 
 <script>
+  // Réservation de démo : vérifie la saisie puis affiche un message, sans rien envoyer
+  (() => {
+    const f = document.getElementById("resaForm"), ok = document.getElementById("resaOk");
+    const deux = n => String(n).padStart(2, "0");
+    const cleJour = d => d.getFullYear() + "-" + deux(d.getMonth() + 1) + "-" + deux(d.getDate());
+    f.date.min = cleJour(new Date());
+    const heures = (debut, fin) => { let h = ""; for (let m = debut; m <= fin; m += 15) h += `<option value="${deux(Math.floor(m / 60))}:${deux(m % 60)}">${Math.floor(m / 60)}h${deux(m % 60)}</option>`; return h; };
+    f.heure.innerHTML = '<option value="">Choisir…</option><optgroup label="Midi">' + heures(720, 810) + '</optgroup><optgroup label="Soir">' + heures(1140, 1260) + '</optgroup>';
+    const verifie = () => {
+      const jour = f.date.value ? new Date(f.date.value + "T00:00").getDay() : null;
+      f.date.setCustomValidity(jour === 0 || jour === 1 ? "Le restaurant est fermé le dimanche et le lundi." : "");
+      const passe = f.date.value && f.heure.value && new Date(f.date.value + "T" + f.heure.value) < new Date();
+      f.heure.setCustomValidity(passe ? "Cette heure est déjà passée." : "");
+      document.getElementById("resaEvt").hidden = !(+f.pers.value >= 4);
+    };
+    f.addEventListener("input", verifie);
+    f.addEventListener("submit", e => {
+      e.preventDefault(); verifie();
+      if (!f.reportValidity()) return;
+      const jour = new Date(f.date.value + "T00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+      const n = +f.pers.value, evt = n >= 4 ? f.evt.value : "";
+      document.getElementById("resaResume").textContent = `${f.nom.value.trim()}, ${n} personne${n > 1 ? "s" : ""}, ${jour} à ${f.heure.selectedOptions[0].text}${evt ? " (" + evt + ")" : ""}`;
+      f.hidden = true; ok.hidden = false; ok.focus({ preventScroll: true }); ok.scrollIntoView({ block: "center" });
+    });
+    document.getElementById("resaEncore").onclick = () => { f.reset(); verifie(); ok.hidden = true; f.hidden = false; };
+  })();
+
   // Infos du site envoyées par n8n (workflow « F3b – Infos du site »)
   const URL_INFOS = "https://valiant-bluebell-481867.hostingersite.com/webhook/infos-site";
 
